@@ -15,7 +15,12 @@ class AlunoController extends Controller
     public function add(Request $data) {
         
         $aluno = new AlunoModel();
+        
         $aluno::create($data->all());
+
+        $dados->validate([
+            'nome' => 'required|min:3'
+        ]);
 
         $alunos = new AlunoModel();
 
